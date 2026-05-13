@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity - Class Accuracy</title>
+    <style>
+        :root {
+            --primary-bg: #f0f4f8;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('png/bg.png') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .header {
+            width: 100%;
+            display: flex;
+            justify-content: flex-start; /* Title image is usually on the right for RTL headers */
+            padding: 60px 190px 0 0;
+            margin: 50px;
+            margin-bottom: 50px;
+        }
+
+        .title-img {
+            max-width: 600px;
+            height: auto;
+        }
+
+        .main-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        .column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            max-width: 350px;
+        }
+
+        .top-image {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .card-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .card-container {
+            position: relative;
+            width: 100%;
+            max-width: 300px;
+            z-index: 2;
+        }
+
+        .card-img {
+            width: 100%;
+            display: block;
+        }
+
+        .hover-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+        }
+
+        /* Hover effect */
+        .card-wrapper:hover .hover-img {
+            opacity: 1;
+        }
+
+        /* Show image container */
+        .show-container {
+            width: 100%;
+            max-width: 280px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out, opacity 0.3s ease;
+            opacity: 0;
+            margin-top: -70px; /* Slight overlap to ensure seamless connection */
+            z-index: 1;
+        }
+
+        .show-container.active {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        .show-img {
+            width: 100%;
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .main-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .column {
+                margin-bottom: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <img src="png/title.png" alt="Title" class="title-img">
+    </div>
+
+    <div class="main-container">
+        <!-- Scale 1 (Right in RTL order) -->
+        <div class="column">
+            <img src="png/img1.png" alt="Scale 1" class="top-image">
+            <div class="card-wrapper" onclick="toggleShow(1)">
+                <div class="card-container">
+                    <img src="png/card1.png" alt="Card 1" class="card-img">
+                    <img src="png/hover1.png" alt="Hover 1" class="hover-img">
+                </div>
+                <div class="show-container" id="show-container-1">
+                    <img src="png/show1.png" alt="Show 1" class="show-img">
+                </div>
+            </div>
+        </div>
+
+        <!-- Scale 2 -->
+        <div class="column">
+            <img src="png/img2.png" alt="Scale 2" class="top-image">
+            <div class="card-wrapper" onclick="toggleShow(2)">
+                <div class="card-container">
+                    <img src="png/card2.png" alt="Card 2" class="card-img">
+                    <img src="png/hover2.png" alt="Hover 2" class="hover-img">
+                </div>
+                <div class="show-container" id="show-container-2">
+                    <img src="png/show2.png" alt="Show 2" class="show-img">
+                </div>
+            </div>
+        </div>
+
+        <!-- Scale 3 -->
+        <div class="column">
+            <img src="png/img3.png" alt="Scale 3" class="top-image">
+            <div class="card-wrapper" onclick="toggleShow(3)">
+                <div class="card-container">
+                    <img src="png/card3.png" alt="Card 3" class="card-img">
+                    <img src="png/hover3.png" alt="Hover 3" class="hover-img">
+                </div>
+                <div class="show-container" id="show-container-3">
+                    <img src="png/show3.png" alt="Show 3" class="show-img">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleShow(num) {
+            const container = document.getElementById('show-container-' + num);
+            
+            // Toggle current
+            if (container.classList.contains('active')) {
+                container.classList.remove('active');
+            } else {
+                // Optional: Close others
+                document.querySelectorAll('.show-container').forEach(c => c.classList.remove('active'));
+                container.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
